@@ -1,0 +1,212 @@
+/* ───────── Global safety nets ───────── */
+body {
+  overflow-wrap: break-word;
+}
+@media (min-width: 2400px) {
+  html {
+    font-size: 20px;
+  }
+}
+
+/* Soft-gray captions: lightened to meet WCAG AA (about 6.6:1 on the dark backgrounds) */
+.text-mist-dim {
+  color: #8a93a5;
+}
+
+/* Page gutters that respect notches / rounded corners in landscape */
+.container-page {
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 640px) {
+  .container-page {
+    padding-left: max(2rem, env(safe-area-inset-left, 0px));
+    padding-right: max(2rem, env(safe-area-inset-right, 0px));
+  }
+}
+@media (min-width: 1024px) {
+  .container-page {
+    padding-left: max(3rem, env(safe-area-inset-left, 0px));
+    padding-right: max(3rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Buttons never grow wider than their container (long emails wrap instead of being clipped) */
+.btn-primary,
+.btn-ghost,
+.btn-hacker {
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Very small phones */
+@media (max-width: 359px) {
+  .section-title {
+    font-size: 1.7rem;
+  }
+}
+
+/* Short landscape screens: tighter sections */
+@media (orientation: landscape) and (max-height: 520px) {
+  .section {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* Touch devices: comfortable tap targets */
+@media (pointer: coarse) {
+  .btn-ghost {
+    min-height: 44px !important;
+  }
+  footer nav a {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* ───────── Hero layout ─────────
+   Portrait / narrow: [core zone] above [text].
+   Landscape / wide:  [text] beside [core zone].
+   The 3D core measures the zone element, so text and core can never overlap. */
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.hero-inner {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-height: inherit;
+  padding-top: calc(4.25rem + env(safe-area-inset-top, 0px));
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
+}
+.hero-zone {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: clamp(14rem, 34svh, 28rem);
+  container-type: size;
+}
+.hero-copy {
+  flex: none;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.hero-copy > * + * {
+  margin-top: var(--hero-gap, 1.25rem);
+}
+.hero-copy > .hero-actions-wrap {
+  margin-top: calc(var(--hero-gap, 1.25rem) * 1.6);
+}
+.hero-title {
+  font-size: clamp(2.4rem, 11vw, 5.5rem);
+  max-width: 100%;
+}
+.hero-roles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+.hero-actions {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 24rem;
+}
+.hero-actions > :first-child {
+  grid-column: span 2;
+}
+@media (min-width: 640px) {
+  .hero-roles {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.75rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    max-width: none;
+  }
+  .hero-actions > :first-child {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 640px) and (min-aspect-ratio: 5/4) {
+  .hero-inner {
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .hero-copy {
+    order: 1;
+    flex: 0 1 52%;
+    align-items: flex-start;
+    text-align: left;
+    justify-content: center;
+  }
+  .hero-zone {
+    order: 2;
+    flex: 1 1 48%;
+    min-height: 0;
+  }
+  .hero-title {
+    font-size: clamp(2.25rem, min(7vw, 15svh), 5.5rem);
+  }
+  .hero-roles {
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  .hero-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* Short landscape phones: tighter hero */
+@media (max-height: 520px) and (min-aspect-ratio: 5/4) {
+  .hero-copy {
+    --hero-gap: 0.65rem;
+  }
+  .hero-eyebrow {
+    display: none;
+  }
+  .hero-inner {
+    padding-top: calc(3.75rem + env(safe-area-inset-top, 0px));
+    padding-bottom: 1rem;
+  }
+}
+
+/* CSS-only core shown while the 3D scene loads, without WebGL, or if it fails */
+.hero-orb-wrap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.hero-orb {
+  position: relative;
+  width: 62%;
+  aspect-ratio: 1;
+}
+@supports (width: 1cqw) {
+  .hero-orb {
+    width: min(72cqw, 72cqh);
+  }
+}

@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────── Base ───────── */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background-color: #050508;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (min-width: 1920px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  body {
+    @apply bg-void font-sans text-ink antialiased;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+  }
+  h1 {
+    @apply text-display-xl;
+  }
+  h2 {
+    @apply text-display-md;
+  }
+  h3 {
+    @apply text-heading;
+  }
+  p {
+    @apply text-mist;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+  button {
+    cursor: pointer;
+  }
+  img,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: rgb(168 85 247 / 0.45);
+    color: #ffffff;
+    text-shadow: 0 0 8px rgb(0 183 255 / 0.6);
+  }
+
+  :focus-visible {
+    outline: 2px solid #00b7ff;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Custom scrollbar (WebKit/Blink) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050508;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #a855f7, #00b7ff);
+    border-radius: 999px;
+    border: 2px solid #050508;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00b7ff, #39ff88);
+  }
+
+  /* Firefox only (Chrome would ignore the gradient thumb if this applied) */
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgb(168 85 247 / 0.7) #050508;
+    }
+  }
+}
+
+/* ───────── Components ───────── */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+  .section {
+    @apply relative py-20 sm:py-28 lg:py-32;
+  }
+  .eyebrow {
+    @apply font-mono text-eyebrow uppercase text-neon-green;
+  }
+  .section-title {
+    @apply text-balance font-display text-display-md text-ink;
+  }
+  .section-lead {
+    @apply max-w-2xl text-body-lg text-mist;
+  }
+
+  .glass-panel {
+    @apply rounded-2xl border border-white/10 bg-deep/60 shadow-panel backdrop-blur-xl;
+  }
+  .glass-panel-hover {
+    @apply glass-panel transition duration-500 ease-out-expo hover:-translate-y-1 hover:border-neon-purple/50 hover:shadow-glow-purple;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-mist;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex min-h-[44px] select-none items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition duration-300 ease-out-expo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-neon-gradient font-display text-void shadow-glow-purple hover:-translate-y-0.5 hover:shadow-glow-blue hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn border border-neon-purple/50 font-display text-ink hover:border-neon-purple hover:bg-neon-purple/10 hover:shadow-glow-purple;
+  }
+  .btn-hacker {
+    @apply btn border border-neon-green/60 font-mono text-neon-green hover:border-neon-green hover:bg-neon-green/10 hover:shadow-glow-green;
+  }
+  .btn-hacker::before {
+    content: ">";
+    opacity: 0.7;
+  }
+
+  /* Background effects (place as empty, aria-hidden divs near the top of <App />) */
+  .bg-cinematic {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 15% 0%, rgb(168 85 247 / 0.18), transparent 70%),
+      radial-gradient(50% 45% at 90% 20%, rgb(0 183 255 / 0.14), transparent 70%),
+      radial-gradient(40% 40% at 50% 100%, rgb(57 255 136 / 0.06), transparent 70%),
+      linear-gradient(180deg, #050508 0%, #0b0b14 60%, #050508 100%);
+  }
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -9;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 72%);
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 72%);
+  }
+  .vignette {
+    position: fixed;
+    inset: 0;
+    z-index: -8;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.55) 100%);
+  }
+  .scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      rgb(255 255 255 / 0.025) 0px,
+      rgb(255 255 255 / 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+  /* Optional: add to the root wrapper for a subtle film grain */
+  .film-grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ───────── Reduced motion ───────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
